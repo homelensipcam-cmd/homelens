@@ -1,1 +1,1 @@
-markdown-it-py==3.0.0
+markdown-it-py[linkify]==3.0.0
