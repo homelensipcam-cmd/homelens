@@ -1,0 +1,189 @@
+/* Homelens site — the pages served are generated views of docs/site-home.md
+   and docs/privacy.md (render_site.py, predeploy hook).
+   No hand-editing of the published HTML; edit the markdown. */
+
+:root {
+  --bg: #ffffff;
+  --fg: #1c1c1c;
+  --muted: #5a5a5a;
+  --link: #1857c4;
+  --table-head: #f3f5f8;
+  --border: #e0e3e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101418;
+    --fg: #eaeef4;
+    --muted: #b4bdd1;
+    --link: #b3d6ff;
+    --table-head: #1a2230;
+    --border: #33404d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 2.5rem 1.25rem;
+  font: 1.02rem/1.65 "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  color: var(--fg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+code {
+  background: var(--table-head);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--table-head);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.7rem;
+  vertical-align: top;
+}
+
+th {
+  background: var(--table-head);
+  font-weight: 600;
+}
+
+/* Landing page */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.button-primary {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.button:hover {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+/* Separator that only exists for readers without this stylesheet (markdown
+   previews, plain-text copies); with CSS the pills' own gap does the job. */
+.actions .sep {
+  display: none;
+}
+
+/* The screenshot strip is a markdown table on purpose: four cells on one row
+   stay one row even when the page is read without this stylesheet. */
+td img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Keep the four thumbnails on one row on phones too, without the cell padding
+   eating the pictures. */
+@media (max-width: 32rem) {
+  th,
+  td {
+    padding: 0.3rem 0.35rem;
+    font-size: 0.85rem;
+  }
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.platform {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.platform strong {
+  font-weight: 600;
+}
+
+.platform span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,7 @@
+{
+  "android_url": "https://play.google.com/store/apps/details?id=com.homelens.ipcam",
+  "android_label": "Android — Google Play",
+  "ios_url": "https://github.com/homelensipcam-cmd/homelens/releases/download/ios-unsigned-latest/homelens-unsigned.ipa",
+  "ios_label": "iOS — unsigned IPA",
+  "ios_note": "Unsigned IPA: sideload with SideStore, Sideloadly or ESign — not installable as-is."
+}
