@@ -136,10 +136,10 @@ def render_page(page: Page, out: Path, extra_html: str = "") -> Path:
         )
     if f"<h1>{page.h1}</h1>" not in body:
         sys.exit(f"render_site: {page.source} lost its H1 heading")
-    # Downloads belong at the top of the landing page (right after the hero
-    # actions, before the screenshot strip), not at the foot of the page.
-    if extra_html and "<table>" in body:
-        body = body.replace("<table>", extra_html + "<table>", 1)
+    # Downloads belong right below the screenshot strip: highlights first,
+    # then the screenshots, then the download buttons.
+    if extra_html and "</table>" in body:
+        body = body.replace("</table>", "</table>\n" + extra_html, 1)
     else:
         body += extra_html
 

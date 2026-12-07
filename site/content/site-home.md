@@ -4,6 +4,13 @@ Turn a spare phone into a camera you can check from anywhere. No account, no sig
 no cloud storage and no monthly fee. Video and audio travel straight from the camera to
 the phones you paired, encrypted all the way.
 
+<div class="highlights">
+<div class="highlight"><strong>Completely free</strong>No subscription, no account and no cloud-storage fee.</div>
+<div class="highlight"><strong>Multiple cameras at once</strong>On supported phones, front and back cameras can record and stream concurrently — up to four video streams from one device.</div>
+<div class="highlight"><strong>Private by design</strong>Recordings stay on the camera phone; viewing is encrypted end to end.</div>
+<div class="highlight"><strong>Smart alerts on-device</strong>People, pets, cars and everyday sounds are recognised locally, with notifications even when the app is closed.</div>
+</div>
+
 | Home | Live view | Recordings | Camera |
 | :---: | :---: | :---: | :---: |
 | ![Home screen with a paired camera](site-img/shot-home.jpg) | ![Live view with zoom and capture controls](site-img/shot-live.jpg) | ![Recording timeline with event clips](site-img/shot-recordings.jpg) | ![Camera console with pairing code](site-img/shot-console.jpg) |
@@ -11,7 +18,6 @@ the phones you paired, encrypted all the way.
 ## What you can do
 
 - **Watch live from anywhere.** Pair a second phone by scanning a code shown on the camera, then watch over Wi-Fi or mobile data.
-- **Get a heads-up when it matters.** People, pets, cars and everyday sounds — breaking glass, an alarm, a dog barking, footsteps — are recognised on the camera phone itself. Your other phone gets a notification, even when the app is closed.
 - **Keep your recordings.** Continuous recording with a timeline, automatic event clips with thumbnails, and a storage limit you choose. Save any clip to your gallery.
 - **Talk, zoom and snap.** Two-way intercom, pinch to zoom, photos, short clips and picture-in-picture.
 
