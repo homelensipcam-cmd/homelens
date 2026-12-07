@@ -115,12 +115,20 @@ BRANCH="$(git branch --show-current)"
 [[ "$BRANCH" == "main" ]] || die "publish only from main (currently: $BRANCH)"
 git push origin main
 
-if [[ "$PUSHED_COMMIT" == "0" ]]; then
-    gh workflow run pages.yml --repo "$REPO" --ref main
+RUN_ID=""
+if [[ "$PUSHED_COMMIT" == "1" ]]; then
+    HEAD_SHA="$(git rev-parse HEAD)"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        RUN_ID="$(gh run list --repo "$REPO" --workflow pages.yml --branch main --limit 10 \
+            --json databaseId,headSha | HEAD_SHA="$HEAD_SHA" python3 -c 'import json, os, sys; sha = os.environ["HEAD_SHA"]; print(next((str(r["databaseId"]) for r in json.load(sys.stdin) if r["headSha"] == sha), ""))')"
+        [[ -n "$RUN_ID" ]] && break
+        sleep 3
+    done
 fi
-sleep 5
-RUN_ID="$(gh run list --repo "$REPO" --workflow pages.yml --branch main --limit 1 \
-    --json databaseId --jq '.[0].databaseId')"
+if [[ -z "$RUN_ID" ]]; then
+    RUN_URL="$(gh workflow run pages.yml --repo "$REPO" --ref main)"
+    RUN_ID="$(printf '%s\n' "$RUN_URL" | grep -oE '[0-9]+$' | tail -1)"
+fi
 [[ "$RUN_ID" =~ ^[0-9]+$ ]] || die "could not find the Pages workflow run"
 log "watching Pages run $RUN_ID"
 gh run watch "$RUN_ID" --repo "$REPO" --exit-status
