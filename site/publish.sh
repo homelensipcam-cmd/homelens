@@ -74,8 +74,7 @@ else
 fi
 
 ASSET_URL="https://github.com/$REPO/releases/download/$TAG/$ASSET_NAME"
-REMOTE_SIZE="$(gh release view "$TAG" --repo "$REPO" --json assets \
-    --jq --arg name "$ASSET_NAME" '.assets[] | select(.name == $name) | .size')"
+REMOTE_SIZE="$(gh release view "$TAG" --repo "$REPO" --json assets | ASSET_NAME="$ASSET_NAME" python3 -c 'import json, os, sys; assets = json.load(sys.stdin)["assets"]; print(next(a["size"] for a in assets if a["name"] == os.environ["ASSET_NAME"]))')"
 [[ "$REMOTE_SIZE" == "$SIZE" ]] || die "release asset size mismatch (remote: $REMOTE_SIZE, local: $SIZE)"
 log "release asset: $ASSET_URL"
 
