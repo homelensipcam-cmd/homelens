@@ -139,6 +139,18 @@ th {
   display: none;
 }
 
+/* Downloads leads the landing page; the rule below separates it from the
+   screenshot strip that follows. */
+.downloads {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.downloads .actions {
+  margin: 1.25rem 0 0.75rem;
+}
+
 /* The screenshot strip is a markdown table on purpose: four cells on one row
    stay one row even when the page is read without this stylesheet. */
 td img {

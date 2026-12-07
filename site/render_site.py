@@ -109,6 +109,7 @@ def downloads_html(config_path: Path) -> str:
     android_label = config.get("android_label", "Android — Google Play")
     ios_label = config.get("ios_label", "iOS — unsigned IPA")
     html = (
+        '<section class="downloads">\n'
         "<h2>Downloads</h2>\n"
         '<p class="actions">\n'
         f'<a class="button button-primary" href="{escape(android_url, quote=True)}">{escape(android_label)}</a>\n'
@@ -117,6 +118,7 @@ def downloads_html(config_path: Path) -> str:
     )
     if note := config.get("ios_note"):
         html += f"<ul>\n<li>{escape(note)}</li>\n</ul>\n"
+    html += "</section>\n"
     return html
 
 

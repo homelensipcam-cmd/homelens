@@ -4,12 +4,6 @@ Turn a spare phone into a camera you can check from anywhere. No account, no sig
 no cloud storage and no monthly fee. Video and audio travel straight from the camera to
 the phones you paired, encrypted all the way.
 
-<p class="actions">
-<a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.homelens.ipcam">Get it on Google Play</a>
-<span class="sep">·</span>
-<a class="button" href="privacy.html">Read the privacy policy</a>
-</p>
-
 | Home | Live view | Recordings | Camera |
 | :---: | :---: | :---: | :---: |
 | ![Home screen with a paired camera](site-img/shot-home.jpg) | ![Live view with zoom and capture controls](site-img/shot-live.jpg) | ![Recording timeline with event clips](site-img/shot-recordings.jpg) | ![Camera console with pairing code](site-img/shot-console.jpg) |
