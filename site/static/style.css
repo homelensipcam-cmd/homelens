@@ -139,36 +139,19 @@ th {
   display: none;
 }
 
-/* Opening highlights: compact cards that lead the landing page. */
+/* Opening highlights: plain text items that lead the landing page. */
 .highlights {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem;
   margin: 1.5rem 0 0.75rem;
 }
 
-@media (max-width: 48rem) {
-  .highlights {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 30rem) {
-  .highlights {
-    grid-template-columns: 1fr;
-  }
-}
-
 .highlight {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.15rem 1.2rem;
+  margin: 0 0 1.1rem;
   line-height: 1.6;
 }
 
 .highlight strong {
   display: block;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.55rem;
 }
 
 /* Downloads sits below the screenshot strip; rules above and below

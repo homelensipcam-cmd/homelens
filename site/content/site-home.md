@@ -5,10 +5,10 @@ no cloud storage and no monthly fee. Video and audio travel straight from the ca
 the phones you paired, encrypted all the way.
 
 <div class="highlights">
-<div class="highlight"><strong>Completely free</strong>No subscription, no account and no cloud-storage fee.</div>
-<div class="highlight"><strong>Multiple cameras at once</strong>On supported phones, front and back cameras can record and stream concurrently — up to four video streams from one device.</div>
-<div class="highlight"><strong>Private by design</strong>Recordings stay on the camera phone; viewing is encrypted end to end.</div>
-<div class="highlight"><strong>Smart alerts on-device</strong>People, pets, cars and everyday sounds are recognised locally, with notifications even when the app is closed.</div>
+<p class="highlight"><strong>Completely free</strong>No subscription, no account and no cloud-storage fee.</p>
+<p class="highlight"><strong>Multiple cameras at once</strong>On supported phones, front and back cameras can record and stream concurrently — up to four video streams from one device.</p>
+<p class="highlight"><strong>Private by design</strong>Recordings stay on the camera phone; viewing is encrypted end to end.</p>
+<p class="highlight"><strong>Smart alerts on-device</strong>People, pets, cars and everyday sounds are recognised locally, with notifications even when the app is closed.</p>
 </div>
 
 | Home | Live view | Recordings | Camera |
