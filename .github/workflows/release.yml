@@ -1,0 +1,48 @@
+name: Release
+
+# The artifacts are built locally (~/ipcam/publish_release.sh) and
+# committed here under release/ (Git LFS); pushing tag v<versionName>
+# (the Android BUILD_NUMBER from ~/ipcam/android/version.properties)
+# triggers this workflow, which creates the versioned GitHub Release
+# from the tagged tree via site/publish.sh in CI mode. Re-runs after a
+# failed attempt: workflow_dispatch with the same tag (the script
+# refuses when the release already exists; delete it first to redo).
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "existing release tag to (re)run, e.g. v0.2.408 (empty = the ref you dispatched from)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses the SHA-256 object format; actions/checkout
+      # initializes a SHA-1 repo and fails with an algorithm mismatch, so
+      # clone with the runner git (same workaround as pages.yml).
+      - name: Clone tagged tree (LFS)
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          git clone --depth 1 --branch "$TAG" "https://github.com/${{ github.repository }}.git" src
+          git -C src lfs pull
+      - name: Create release (site/publish.sh, CI mode)
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_CI: "1"
+        run: cd src/site && ./publish.sh

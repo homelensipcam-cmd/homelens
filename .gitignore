@@ -1,0 +1,5 @@
+# GitHub Pages build output (rendered by site/render_site.py).
+site/_site/
+__pycache__/
+*.pycod
+.DS_Store
