@@ -1,0 +1,5 @@
+# Allow crawlers that verify AdMob's app-ads.txt on the store-listed developer
+# website; keep the rest of this deployment out of search indexes.
+User-agent: *
+Allow: /app-ads.txt
+Disallow: /
