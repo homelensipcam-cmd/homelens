@@ -9,7 +9,8 @@ domain; the `homelensipcam-cmd.github.io/homelens/` URL redirects here).
   last synced 2026-12-13.
 - `static/` — CSS, icon, robots.txt, app-ads.txt.
 - `render_site.py` — renders `content/` + `downloads.json` into `_site/`.
-- `downloads.json` — Android (Google Play) and iOS (GitHub Release) links.
+- `downloads.json` — Android (APK) and iOS (unsigned IPA) links, both
+  to the latest GitHub Release.
 - `publish.sh` — one-click publish (below).
 
 ## Publish
@@ -38,6 +39,7 @@ waits for GitHub Pages (Actions artifact, `.github/workflows/pages.yml`).
 It needs an authenticated `gh` (`gh auth login`) and Python with
 `markdown-it-py` (`python3 -m pip install -r site/requirements.txt`).
 
-The page's Android button stays on Google Play (`com.homelens.ipcam`);
-the iOS button points at `.../releases/latest`, which always lands on
-the newest versioned release (APK + unsigned IPA assets there).
+Both download buttons point at `.../releases/latest`, which always
+lands on the newest versioned release (APK + unsigned IPA assets
+there; the Android button is for the APK, the iOS button for the
+unsigned IPA, which needs sideloading).

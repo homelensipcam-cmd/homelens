@@ -20,9 +20,9 @@
 # ~/ipcam/android/version.properties) with a v prefix; an existing
 # release aborts instead of overwriting (delete it first to redo).
 # Packages: ../release/homelens.apk + homelens-unsigned.ipa.
-# The site needs no per-release push: the iOS button points at the
-# constant .../releases/latest (site/downloads.json); the local
-# mode still renders + link-checks the site before tagging.
+# The site needs no per-release push: both download buttons point
+# at the constant .../releases/latest (site/downloads.json); the
+# local mode still renders + link-checks the site before tagging.
 # Optional env: REPO (default: from `gh`).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -117,7 +117,7 @@ fi
 
 verify_latest() {
     # /releases/latest must land on this tag's page; that is what pins
-    # the site's iOS button to the version just published.
+    # the site's download buttons to the version just published.
     local landed="" tries=0
     while (( tries < 6 )); do
         landed="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$LATEST_URL" 2>/dev/null || true)"
@@ -162,15 +162,21 @@ import json, pathlib, sys
 
 path = pathlib.Path(sys.argv[1])
 config = json.loads(path.read_text(encoding="utf-8"))
-if config.get("ios_url") != sys.argv[2]:
-    config["ios_url"] = sys.argv[2]
+changed = False
+for key in ("android_url", "ios_url"):
+    if config.get(key) != sys.argv[2]:
+        config[key] = sys.argv[2]
+        changed = True
+if changed:
     path.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 PY
 
 python3 site/render_site.py --out site/_site --downloads site/downloads.json
-grep -Fq "https://play.google.com/store/apps/details?id=com.homelens.ipcam" site/_site/index.html \
-    || die "rendered index.html is missing the Google Play link"
-grep -Fq "$LATEST_URL" site/_site/index.html \
+# Both buttons share the constant /releases/latest URL; require both
+# rendered buttons, so dropping either one fails the publish.
+grep -Fq "<a class=\"button button-primary\" href=\"$LATEST_URL\">Android" site/_site/index.html \
+    || die "rendered index.html is missing the Android release link"
+grep -Fq "<a class=\"button\" href=\"$LATEST_URL\">iOS" site/_site/index.html \
     || die "rendered index.html is missing the iOS release link"
 if grep -Rqs "downloads.ipcam.dpdns.org" site/_site; then
     die "rendered site still contains a Cloudflare downloads URL"

@@ -7,9 +7,10 @@ Sources live beside this script: `content/site-home.md` and
 (the `site/_site/` artifact uploaded by GitHub Actions) is gitignored
 build output — there is no committed HTML that could go stale.
 
-Download buttons come from `downloads.json`: Android points at Google
-Play, iOS at the latest GitHub Release page (`.../releases/latest`),
-where `site/publish.sh` uploads each version's APK + unsigned IPA. All links are relative so the site works both at the
+Download buttons come from `downloads.json`: both Android and iOS
+point at the latest GitHub Release page (`.../releases/latest`),
+where `site/publish.sh` uploads each version's APK + unsigned IPA.
+All links are relative so the site works both at the
 custom-domain root (`https://homelens.ipcam.dpdns.org/`, the canonical
 address) and under the github.io project subpath it redirects from.
 
@@ -103,11 +104,11 @@ def downloads_html(config_path: Path) -> str:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     android_url = config.get("android_url", "")
     ios_url = config.get("ios_url", "")
-    if not android_url.startswith("https://play.google.com/"):
-        sys.exit(f"render_site: android_url must be a Google Play URL, got {android_url!r}")
+    if not android_url.startswith("https://github.com/") or not android_url.endswith("/releases/latest"):
+        sys.exit(f"render_site: android_url must be a GitHub latest-release URL, got {android_url!r}")
     if not ios_url.startswith("https://github.com/") or not ios_url.endswith("/releases/latest"):
         sys.exit(f"render_site: ios_url must be a GitHub latest-release URL, got {ios_url!r}")
-    android_label = config.get("android_label", "Android — Google Play")
+    android_label = config.get("android_label", "Android — APK")
     ios_label = config.get("ios_label", "iOS — unsigned IPA")
     html = (
         '<section class="downloads">\n'

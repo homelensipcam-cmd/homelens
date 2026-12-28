@@ -43,7 +43,7 @@ The full details are in the [privacy policy](privacy.html).
 ## Where you can use it
 
 <div class="platforms">
-<div class="platform"><strong>Android phones and tablets</strong><br><span>Available now on Google Play · Android 7.0 or newer</span></div>
+<div class="platform"><strong>Android phones and tablets</strong><br><span>APK from the latest GitHub Release · Android 7.0 or newer</span></div>
 <div class="platform"><strong>iPhone and iPad</strong><br><span>Unsigned IPA below · needs sideloading</span></div>
 <div class="platform"><strong>Linux</strong><br><span>In development</span></div>
 <div class="platform"><strong>Windows</strong><br><span>In development</span></div>
